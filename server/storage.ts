@@ -22,6 +22,18 @@ export class MemStorage implements IStorage {
     const file: ConvertedFile = {
       ...insertFile,
       id,
+      progress: insertFile.progress ?? 0,
+      status: insertFile.status ?? "pending",
+      convertedSize: insertFile.convertedSize ?? null,
+      convertedPath: insertFile.convertedPath ?? null,
+      scaledWidth: insertFile.scaledWidth ?? null,
+      scaledHeight: insertFile.scaledHeight ?? null,
+      width: insertFile.width ?? null,
+      height: insertFile.height ?? null,
+      maxDimension: insertFile.maxDimension ?? null,
+      errorMessage: insertFile.errorMessage ?? null,
+      enableScaling: insertFile.enableScaling ?? false,
+      quality: insertFile.quality ?? 80,
       createdAt: new Date(),
     };
     this.files.set(id, file);

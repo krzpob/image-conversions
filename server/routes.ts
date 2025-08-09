@@ -20,7 +20,8 @@ const upload = multer({
     }
   },
   limits: {
-    fileSize: 10 * 1024 * 1024, // 10MB limit
+    fileSize: 50 * 1024 * 1024, // 50MB limit
+    files: 20, // Maximum 20 files at once
   },
 });
 
@@ -40,7 +41,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Upload files
-  app.post("/api/upload", upload.array("files"), async (req, res) => {
+  app.post("/api/upload", (req, res, next) => {
+    upload.array("files")(req, res, (err) => {
+      if (err) {
+        if (err.code === 'LIMIT_FILE_SIZE') {
+          return res.status(400).json({ message: "File is too large. Maximum size is 50MB." });
+        }
+        if (err.code === 'LIMIT_FILE_COUNT') {
+          return res.status(400).json({ message: "Too many files. Maximum 20 files at once." });
+        }
+        if (err.message === 'Only JPG/JPEG files are allowed') {
+          return res.status(400).json({ message: "Only JPG/JPEG files are allowed." });
+        }
+        return res.status(400).json({ message: err.message || "Upload error occurred." });
+      }
+      next();
+    });
+  }, async (req, res) => {
     try {
       if (!req.files || !Array.isArray(req.files)) {
         return res.status(400).json({ message: "No files uploaded" });
@@ -109,8 +126,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
           
           if (shouldScale) {
             pipeline = pipeline.resize({
-              width: file.width && file.width > file.height ? file.maxDimension : undefined,
-              height: file.height && file.height > file.width ? file.maxDimension : undefined,
+              width: file.width && file.height && file.width > file.height ? file.maxDimension : undefined,
+              height: file.height && file.width && file.height > file.width ? file.maxDimension : undefined,
               withoutEnlargement: true,
             });
           }
@@ -320,8 +337,8 @@ async function convertSingleFile(id: string) {
     
     if (shouldScale) {
       pipeline = pipeline.resize({
-        width: file.width && file.width > file.height ? file.maxDimension : undefined,
-        height: file.height && file.height > file.width ? file.maxDimension : undefined,
+        width: file.width && file.height && file.width > file.height ? file.maxDimension : undefined,
+        height: file.height && file.width && file.height > file.width ? file.maxDimension : undefined,
         withoutEnlargement: true,
       });
     }

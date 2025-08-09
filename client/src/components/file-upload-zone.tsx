@@ -36,7 +36,8 @@ export function FileUploadZone({ settings, onUploadComplete }: FileUploadZonePro
       });
 
       if (!response.ok) {
-        throw new Error('Upload failed');
+        const errorData = await response.json().catch(() => ({ message: 'Upload failed' }));
+        throw new Error(errorData.message || 'Upload failed');
       }
 
       const uploadedFiles = await response.json();
@@ -49,9 +50,10 @@ export function FileUploadZone({ settings, onUploadComplete }: FileUploadZonePro
       onUploadComplete();
     } catch (error) {
       console.error('Upload error:', error);
+      const errorMessage = error instanceof Error ? error.message : "Failed to upload files. Please try again.";
       toast({
         title: "Upload failed",
-        description: "Failed to upload files. Please try again.",
+        description: errorMessage,
         variant: "destructive",
       });
     }
