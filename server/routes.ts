@@ -63,7 +63,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "No files uploaded" });
       }
 
-      const settings = conversionSettingsSchema.parse(req.body);
+      // Convert form data strings to appropriate types
+      const rawSettings = {
+        enableScaling: req.body.enableScaling === 'true',
+        quality: parseInt(req.body.quality, 10) || 80,
+        maxDimension: req.body.maxDimension ? parseInt(req.body.maxDimension, 10) : undefined,
+      };
+      
+      const settings = conversionSettingsSchema.parse(rawSettings);
       const uploadedFiles = [];
 
       for (const file of req.files) {
