@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(29 1.8% 11.4%);
+  --card: hsl(248 6.6667% 97.0588%);
+  --card-foreground: hsl(29 1.8% 11.4%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(29 1.8% 11.4%);
+  --primary: hsl(211 100% 50%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(29 1.8% 11.4%);
+  --secondary-foreground: hsl(0 0% 100%);
+  --muted: hsl(240 1.9608% 90%);
+  --muted-foreground: hsl(29 1.8% 11.4%);
+  --accent: hsl(219 51.3514% 92.7451%);
+  --accent-foreground: hsl(211 100% 50%);
+  --destructive: hsl(354 90% 54%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(240 5.9% 90%);
+  --input: hsl(240 5.9% 90%);
+  --ring: hsl(211 100% 50%);
+  --chart-1: hsl(211 100% 50%);
+  --chart-2: hsl(152 100% 36%);
+  --chart-3: hsl(42 93% 56%);
+  --chart-4: hsl(147 79% 42%);
+  --chart-5: hsl(341 75% 51%);
+  --sidebar: hsl(248 6.6667% 97.0588%);
+  --sidebar-foreground: hsl(29 1.8% 11.4%);
+  --sidebar-primary: hsl(211 100% 50%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(219 51.3514% 92.7451%);
+  --sidebar-accent-foreground: hsl(211 100% 50%);
+  --sidebar-border: hsl(240 5.9% 90%);
+  --sidebar-ring: hsl(211 100% 50%);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: 1.3rem;
+  --macos-blue: hsl(211 100% 50%);
+  --macos-purple: hsl(250 67% 60%);
+  --macos-green: hsl(142 76% 54%);
+  --macos-orange: hsl(30 100% 50%);
+  --macos-red: hsl(4 100% 59%);
+  --macos-bg: hsl(240 3% 95%);
+  --macos-surface: hsl(0 0% 100%);
+  --macos-text: hsl(29 1.8% 11.4%);
+  --macos-text-secondary: hsl(240 3% 58%);
+}
+
+.dark {
+  --background: hsl(0 0% 0%);
+  --foreground: hsl(240 5% 92%);
+  --card: hsl(228 10% 10%);
+  --card-foreground: hsl(240 5% 85%);
+  --popover: hsl(0 0% 0%);
+  --popover-foreground: hsl(240 5% 92%);
+  --primary: hsl(211 100% 52%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(240 5% 95%);
+  --secondary-foreground: hsl(29 1.8% 11.4%);
+  --muted: hsl(0 0% 9%);
+  --muted-foreground: hsl(240 3% 46%);
+  --accent: hsl(220 70% 8%);
+  --accent-foreground: hsl(211 100% 52%);
+  --destructive: hsl(354 90% 54%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(240 6% 15%);
+  --input: hsl(240 6% 18%);
+  --ring: hsl(211 100% 50%);
+  --chart-1: hsl(211 100% 50%);
+  --chart-2: hsl(152 100% 36%);
+  --chart-3: hsl(42 93% 56%);
+  --chart-4: hsl(147 79% 42%);
+  --chart-5: hsl(341 75% 51%);
+  --sidebar: hsl(228 10% 10%);
+  --sidebar-foreground: hsl(240 5% 85%);
+  --sidebar-primary: hsl(211 100% 50%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(220 70% 8%);
+  --sidebar-accent-foreground: hsl(211 100% 52%);
+  --sidebar-border: hsl(240 6% 26%);
+  --sidebar-ring: hsl(211 100% 50%);
+  --macos-blue: hsl(211 100% 52%);
+  --macos-purple: hsl(250 67% 65%);
+  --macos-green: hsl(142 76% 54%);
+  --macos-orange: hsl(30 100% 50%);
+  --macos-red: hsl(4 100% 59%);
+  --macos-bg: hsl(228 10% 5%);
+  --macos-surface: hsl(228 10% 10%);
+  --macos-text: hsl(240 5% 92%);
+  --macos-text-secondary: hsl(240 3% 46%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+/* macOS-specific styles */
+.macos-bg {
+  background-color: var(--macos-bg);
+}
+
+.macos-surface {
+  background-color: var(--macos-surface);
+}
+
+.macos-text {
+  color: var(--macos-text);
+}
+
+.macos-text-secondary {
+  color: var(--macos-text-secondary);
+}
+
+.macos-blue {
+  background-color: var(--macos-blue);
+}
+
+.macos-green {
+  background-color: var(--macos-green);
+}
+
+.macos-orange {
+  background-color: var(--macos-orange);
+}
+
+.macos-red {
+  background-color: var(--macos-red);
+}
+
+.macos-purple {
+  background-color: var(--macos-purple);
+}
+
+.shadow-macos {
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.1);
+}
+
+.shadow-macos-lg {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+.backdrop-blur-macos {
+  backdrop-filter: blur(20px);
+}
